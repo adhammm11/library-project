@@ -1,0 +1,22 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables & secrets
+.env
+
+# Local SQLite fallback database
+db.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+
+#auto-generated desktop file
+desktop.ini
