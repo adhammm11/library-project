@@ -1,6 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
+from django.db.models import Q, Count
+from .models import Book, Author, Publisher, Student, Checkout
+from .forms import CheckoutForm
+from django.contrib import messages
 
-# Create your views here.
+
 def index(request):
     return render(request, 'index.html')
 
@@ -10,5 +14,5 @@ def catalog(request):
 def checkout(request):
     return render(request, 'checkout-form.html')
 
-def detail(request):
-    return render(request, 'detailed-views.html')
+def book_detail(request):
+    return render(request, 'book_detail.html')

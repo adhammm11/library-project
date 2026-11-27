@@ -26,14 +26,33 @@
   <button class="btn btn-primary mt-2"><i class="bi bi-search"></i> Search</button>
 </div>
 
+<section class="row mb-5 mx-3">
+{% for book in books %}
+    <div class="col-6 col-md-3 col-lg-2">
+        <div class="card p-3 mb-2"> <!--change image source and book link and "available"-->
+            <img src="clean code.jpg" height="200" width="100" class="mx-auto" alt="book cover"> 
+            <p><a href="book_detail.html">{{ book.title }}</a></p>
+            <p class="text-success">Available</p>
+        </div>
+    </div>
+{% empty %}
+    <div class="col-12">
+        <p>No books are currently available, please check back later.</p>
+    </div>
+{% endfor %}
+</section>
 
+</div> <!--container div closing tag-->
+
+
+{% endblock %}
 
 
   <!-- Book section for Software Engineering-->
 
 <h2 class="mx-5">Software Eng.</h2>
 
-<section class="row mb-5 mx-3">
+
 
     <div class="col-6 col-md-3 col-lg-2">
         <div class="card p-3 mb-2">
@@ -98,8 +117,5 @@
     </div>
 
     </section>
-    </div>
-  </main>
 
-
-{% endblock %}
+  

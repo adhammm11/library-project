@@ -1,10 +1,12 @@
+# URLs file for the application
+# each one goes to a view function
 from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.index, name='home'),
+    path('', views.index, name='index'),
     path('home', views.index, name='home'),
     path('catalog', views.catalog, name='catalog'),
     path('checkout', views.checkout, name='checkout'),
-    path('detail', views.detail, name='detail') # view for book change later example: path('farms/<int:pk>/', views.farm_detail, name='farm_detail')
+    path('<int:pk>/', views.book_detail, name='book_detail'), # book_detail link
 ]
