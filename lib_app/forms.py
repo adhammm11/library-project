@@ -1,7 +1,6 @@
-# from django import forms
-# from .models import checkout
+from django import forms
+from .models import checkout
 
-# class CheckoutForm(forms.ModelForm):
-#     # ???
-
+class CheckoutForm(forms.ModelForm):
+    pass
 

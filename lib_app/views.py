@@ -9,10 +9,13 @@ def index(request):
     return render(request, 'index.html')
 
 def catalog(request):
-    return render(request, 'catalog.html')
+    books = Book.objects.all()
+    return render(request, 'catalog.html', context={'books':books})
 
 def checkout(request):
     return render(request, 'checkout.html')
 
-def book_detail(request):
-    return render(request, 'book_detail.html')
+def book_detail(request, isbn):
+    book = get_object_or_404(Book, pk=isbn)
+    return render(request, 'book_detail.html', context={'book':book})
+

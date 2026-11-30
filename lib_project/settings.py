@@ -119,30 +119,39 @@ TEMPLATES = [
 WSGI_APPLICATION = 'lib_project.wsgi.application'
 
 # Database configuration
-# Uses DATABASE_URL from .env (Cloud Supabase or Local pgAdmin PostgreSQL) when reachable,
-# with pre-seeded local SQLite fallback if offline without local PostgreSQL running.
-if 'test' in sys.argv:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': ':memory:',
-        }
-    }
-elif has_dj_database_url and os.environ.get('DATABASE_URL') and _can_reach_database(os.environ['DATABASE_URL']):
-    DATABASES = {
+DATABASES = {
         'default': dj_database_url.config(
             default=os.environ.get('DATABASE_URL'),
             conn_max_age=600,
-            ssl_require=False
+            ssl_require=True
         )
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': BASE_DIR / 'db.sqlite3',
-        }
-    }
+
+
+# Uses DATABASE_URL from .env (Cloud Supabase or Local pgAdmin PostgreSQL) when reachable,
+# with pre-seeded local SQLite fallback if offline without local PostgreSQL running.
+# if 'test' in sys.argv:
+#     DATABASES = {
+#         'default': {
+#             'ENGINE': 'django.db.backends.sqlite3',
+#             'NAME': ':memory:',
+#         }
+#     }
+# elif has_dj_database_url and os.environ.get('DATABASE_URL') and _can_reach_database(os.environ['DATABASE_URL']):
+#     DATABASES = {
+#         'default': dj_database_url.config(
+#             default=os.environ.get('DATABASE_URL'),
+#             conn_max_age=600,
+#             ssl_require=False
+#         )
+#     }
+# else:
+#     DATABASES = {
+#         'default': {
+#             'ENGINE': 'django.db.backends.postgresql',
+#             'NAME': BASE_DIR / 'db.sqlite3',
+#         }
+#     }
 
 
 # Password validation
