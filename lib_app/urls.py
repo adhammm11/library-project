@@ -8,6 +8,6 @@ urlpatterns = [
     path('home/', views.index, name='home'),
     path('catalog/', views.catalog, name='catalog'),
     path('checkout/', views.checkout, name='checkout'),
-    path('books/<int:isbn>/', views.book_detail, name='book_detail'), # book_detail link
+    path('catalog/books/<int:isbn>/', views.book_detail, name='book_detail'), # book_detail link
 ]
 

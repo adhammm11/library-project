@@ -16,15 +16,32 @@
     </p>
 </div>
 
-<!--Search Bar--> 
 
-<div class="text-center mb-5" style="margin-top: 50px;">
-  <div class="d-flex justify-content-center align-items-center">
-    <i class="bi bi-book me-2"></i>
-    <input type="text" class="form-control w-50" placeholder="Search for books..." id="searchInput">
-  </div>
-  <button class="btn btn-primary mt-2"><i class="bi bi-search"></i> Search</button>
-</div>
+    <!--Search Bar--> 
+    <form method="GET" action="{% url 'catalog' %}"
+      class="mx-4 row g-2 align-items-center justify-content-center mb-5 text-center"
+      role="search" aria-label="Search books">    <div class="col-sm-8 col-md-6">
+      <label for="produce-search-input" class="visually-hidden">Search produce or farm name</label>
+      <input
+        type="search"
+        id="produce-search-input"
+        name="q"
+        value="{{ query|default:'' }}"
+        class="form-control"
+        placeholder="Search for books..."
+      >
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary px-4"><i class="bi bi-search"></i> Search</button>
+    </div>
+    {% if query %}
+      <div class="col-auto">
+        <a href="{% url 'catalog' %}" class="btn btn-outline-secondary">Clear</a>
+      </div>
+    {% endif %}
+  </form>
+
+
 
 <section class="row mb-5 mx-3">
 {% for book in books %}
@@ -35,7 +52,7 @@
                  height="200" width="100"
                  class="mx-auto" alt="book cover">
 
-            <p><a href="book_detail.html">{{ book.title }}</a></p>
+            <p><a href="books/{{ book.isbn }}">{{ book.title }}</a></p>
             <p class="text-success">Available</p>
 
         </div>
@@ -52,76 +69,3 @@
 
 
 {% endblock %}
-
-
-  <!-- Book section for Software Engineering-->
-
-<h2 class="mx-5">Software Eng.</h2>
-
-
-
-    <div class="col-6 col-md-3 col-lg-2">
-        <div class="card p-3 mb-2">
-            <img src="clean code.jpg" height="200" width="100" class="mx-auto" alt="book cover">
-            <p><a href="detailed-view.html">Clean Code</a></p>
-            <p class="text-success">Available</p>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-3 col-lg-2">
-        <div class="card p-3 mb-2">
-            <img src="The Pragmatic Prog..jpg" height="200" width="100" class="mx-auto" alt="book cover">
-            <p>The Pragmatic Prog.</p>
-            <p class="text-secondary">Not Available</p>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-3 col-lg-2">
-        <div class="card p-3 mb-2">
-            <img src="Design Patterns.jpg" height="200" width="100" class="mx-auto" alt="book cover">
-            <p>Design Patterns</p>
-            <p class="text-success">Available</p>
-        </div>
-
-</section>
-</div>
-
-
-
-
-<!--Book section for Artificial Intelligence--->
-
-<h2 class="mb-2 mx-5">AI</h2>
-
-<section class="row mx-3 mb-5">
-
-    <div class="col-6 col-md-3 col-lg-2">
-        <div class="card p-3 mb-2">
-            <img src="Artificial Intelligence.jpg" height="200" width="100" class="mx-auto" alt="book cover">
-            <p>Artificial Intelligence</p>
-            <p class="text-success">Available</p>
-        </div>
-    </div>
-
-</section>
-</div>
-
-
-
-<!--Book section for Data Science-->
-
-<h2 class="mb-2 mx-5">Data Science</h2>
-
-<section class="row mb-5 mx-3">
-
-    <div class="col-6 col-md-3 col-lg-2">
-        <div class="card p-3 mb-2">
-            <img src="Data Science from Scratch.jpg" height="200" width="100" class="mx-auto" alt="book cover">
-            <p>Data Science from Scratch</p>
-            <p class="text-success">Available</p>
-        </div>
-    </div>
-
-    </section>
-
-  

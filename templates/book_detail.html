@@ -10,25 +10,23 @@
   <div class="container my-5">
     <div class="row">
       <div class="col-md-4">
-        <img src="clean code.jpg" alt="Book Cover" class="img-fluid">
+        <img src="{% static 'images/covers/cover3.jpg' %}" alt="Book Cover" class="img-fluid">
       </div>
       <div class="col-md-8">
 
-        <h2 class="mt-3">Clean Code</h2>
+        <h2 class="mt-3">{{ book.title }}</h2>
 
-        <p><strong>Category:</strong> Software Engineering</p>
+        <p><strong>Category: </strong>{{ book.category }}</p>
 
-        <p><strong>ISBN:</strong> 978-0132350884</p>
+        <p><strong>ISBN:</strong> {{ book.isbn }} </p>
 
-        <p><strong>Author Name:</strong> Robert Martin</p>
+        <p><strong>Author Name:</strong> {{ book.author }}</p>
 
-         <p><strong>Author Nation:</strong> USA</p>
+        <p><strong>Publisher Name:</strong> {{ book.publisher }}</p>
 
-        <p><strong>Publisher Name:</strong> Prentice Hall</p>
+        <p><strong>Publication Year:</strong> {{ book.publish_year }}</p>
 
-        <p><strong>Publication Year:</strong> 2008</p>
-
-        <a href="checkout form.html" class="btn btn-primary">Checkout</a>
+        <a href="{% url 'checkout' %}" class="btn btn-primary">Checkout</a>
       </div>
     </div>
   </div>
