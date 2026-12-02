@@ -1,3 +1,40 @@
+<!-- {% extends 'base.html' %} -->
+<!-- {% load static %} -->
+<!--  -->
+<!-- {% block title %}Checkout Form{% endblock %} -->
+
+<!-- {% block content %} -->
+
+
+    <!-- checkout form  -->
+    <!-- <div class="container custom-container mt-5"> -->
+        <!-- <h2 class="mb-4">Checkout Form</h2>  -->
+        <!-- <form> -->
+            <!-- <div class="mb-3">        person's name -->
+                <!-- <label for="name" class="form-label">Name</label> -->
+                <!-- <input type="text" class="form-control" id="name" placeholder="Enter your name" required> -->
+            <!-- </div> -->
+            <!-- <div class="mb-3">    person's ID -->
+                <!-- <label for="ID" class="form-label">ID</label> -->
+                <!-- <input type="ID" class="form-control" id="ID" placeholder="Enter your ID" required> -->
+            <!-- </div> -->
+            <!-- <div class="mb-3">     Book name  -->
+                <!-- <label for="Book name" class="form-label">Book name</label> -->
+                <!-- <input type="Book name" class="form-control" id="address" placeholder="Enter Book name" required> -->
+            <!-- </div> -->
+            <!-- <div class="mb-3">     Book IBSN  -->
+                <!-- <label for="city" class="form-label">Book IBSN</label> -->
+                <!-- <input type="text" class="form-control" id="Book IBSN" placeholder="Enter Book IBSN" required> -->
+            <!-- </div> -->
+            <!-- <button type="submit" class="btn btn-primary mb-5">Submit</button> -->
+        <!-- </form> -->
+    <!-- </div> -->
+<!-- </div> -->
+
+
+<!-- {% endblock %} -->
+
+```html
 {% extends 'base.html' %}
 {% load static %}
 
@@ -5,31 +42,22 @@
 
 {% block content %}
 
+<div class="container custom-container mt-5">
 
-    <!-- checkout form  -->
-    <div class="container custom-container mt-5">
-        <h2 class="mb-4">Checkout Form</h2> 
-        <form>
-            <div class="mb-3">        <!-- person's name -->
-                <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
-            </div>
-            <div class="mb-3">    <!-- person's ID -->
-                <label for="ID" class="form-label">ID</label>
-                <input type="ID" class="form-control" id="ID" placeholder="Enter your ID" required>
-            </div>
-            <div class="mb-3">     <!-- Book name  -->
-                <label for="Book name" class="form-label">Book name</label>
-                <input type="Book name" class="form-control" id="address" placeholder="Enter Book name" required>
-            </div>
-            <div class="mb-3">     <!-- Book IBSN  -->
-                <label for="city" class="form-label">Book IBSN</label>
-                <input type="text" class="form-control" id="Book IBSN" placeholder="Enter Book IBSN" required>
-            </div>
-            <button type="submit" class="btn btn-primary mb-5">Submit</button>
-        </form>
-    </div>
+    <h2 class="mb-4">Checkout Form</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary mb-5">
+            Submit
+        </button>
+
+    </form>
+
 </div>
 
-
 {% endblock %}
+```
