@@ -8,8 +8,8 @@ from django.contrib import messages
 def index(request):
     return render(request, 'index.html')
 
-# def checkout(request):
-#     return render(request, 'checkout.html')
+def checkout(request):
+    return render(request, 'checkout.html')
 
 def book_detail(request, isbn):
     book = get_object_or_404(Book, pk=isbn)
