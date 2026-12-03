@@ -1,6 +1,8 @@
+import secrets
 from django import forms
 from django.utils import timezone
 from .models import Checkout, Student, Book
+
 
 class CheckoutForm(forms.ModelForm):
     student_id = forms.IntegerField(
@@ -22,7 +24,7 @@ class CheckoutForm(forms.ModelForm):
 
     class Meta:
         model = Checkout
-        fields = []  # student/book/date are filled in save()
+        fields = [] 
 
     def clean_student_id(self):
         student_id = self.cleaned_data['student_id']
@@ -40,11 +42,22 @@ class CheckoutForm(forms.ModelForm):
             raise forms.ValidationError("No book found with this ISBN.")
         return isbn
 
+    def _generate_unique_id(self):
+        # Generates a random 9-digit integer (between 100,000,000 and 999,999,999)
+        while True:
+            new_id = secrets.randbelow(900_000_000) + 100_000_000
+            if not Checkout.objects.filter(pk=new_id).exists():
+                return new_id
+
     def save(self, commit=True):
         checkout = super().save(commit=False)
         checkout.student = self.student
         checkout.book = self.book
         checkout.checkout_date = timezone.localdate()
+        
+        if not checkout.id:  # Only generate an ID if creating a new record
+            checkout.id = self._generate_unique_id()
+
         if commit:
             checkout.save()
         return checkout
