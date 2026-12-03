@@ -8,6 +8,8 @@
 <div class="container custom-container mt-5">
     <h2 class="mb-4">Checkout Form</h2>
 
+    <p>Please use this form to check out a book from the library.</p>
+
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}

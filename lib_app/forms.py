@@ -1,4 +1,4 @@
-import secrets
+import secrets #for the random id
 from django import forms
 from django.utils import timezone
 from .models import Checkout, Student, Book
