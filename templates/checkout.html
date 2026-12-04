@@ -14,11 +14,27 @@
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit" class="btn btn-primary mb-5">
-            Submit
+        <button type="submit" name="action" value="checkout" class="btn btn-primary mb-5">
+            Checkout
+        </button>
+    </form>
+</div>
+
+
+<!-- ============= Adham's custom feature ================== -->
+<div class="container custom-container mt-5">
+    <h2 class="mb-4">Return Form</h2>
+
+    <p>Use this form to return a book that you checked out from the library.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ return_form.as_p }}
+
+        <button type="submit" name="action" value="return" class="btn btn-success mb-5">
+            Return book
         </button>
     </form>
 </div>
 
 {% endblock %}
-

@@ -1,10 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q, Count
 from .models import Book, Author, Publisher, Student, Checkout
-from .forms import CheckoutForm
+from .forms import CheckoutForm, ReturnForm
 from django.contrib import messages
 from django import forms
-
 
 
 def index(request):
@@ -13,7 +12,7 @@ def index(request):
 def book_detail(request, isbn):
     book = get_object_or_404(Book, pk=isbn)
 
-    return render(request, 'book_detail.html', context={'book':book})
+    return render(request, 'book_detail.html', context={'book': book})
 
 def catalog(request):
     books = Book.objects.all()
@@ -38,19 +37,37 @@ def catalog(request):
     return render(request, 'catalog.html', context={'books': books})
 
 
+#Checkout form + return form (adham's custom feature)
 def checkout(request):
+    checkout_form = CheckoutForm(prefix='checkout')
+    return_form = ReturnForm(prefix='return')
+
     if request.method == 'POST':
-        form = CheckoutForm(request.POST)
+        action = request.POST.get('action')
 
-        if form.is_valid():
-            try:
-                form.save()
-            except forms.ValidationError as e:
-                form.add_error('book_isbn', e)
-            else:
-                messages.success(request, "Book checked out successfully!")
-                return redirect('checkout')
-    else:
-        form = CheckoutForm()
+        if action == 'checkout':
+            checkout_form = CheckoutForm(request.POST, prefix='checkout')
+            if checkout_form.is_valid():
+                try:
+                    checkout_form.save()
+                except forms.ValidationError as e:
+                    checkout_form.add_error('book_isbn', e)
+                else:
+                    messages.success(request, "Book checked out successfully!")
+                    return redirect('checkout')
 
-    return render(request, 'checkout.html', {'form': form})
+        elif action == 'return':
+            return_form = ReturnForm(request.POST, prefix='return')
+            if return_form.is_valid():
+                try:
+                    return_form.save()
+                except forms.ValidationError as e:
+                    return_form.add_error(None, e)
+                else:
+                    messages.success(request, "Book returned successfully!")
+                    return redirect('checkout')
+
+    return render(request, 'checkout.html', {
+        'form': checkout_form,
+        'return_form': return_form,
+    })
