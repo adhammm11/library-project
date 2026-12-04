@@ -48,6 +48,7 @@ class Book(models.Model):
     title = models.CharField(max_length=100)
     publish_year = models.IntegerField(blank=True, null=True)
     category = models.CharField(max_length=100)
+    isavailable = models.BooleanField(default=True)    
     author = models.ForeignKey(
         Author,
         on_delete=models.PROTECT,

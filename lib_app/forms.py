@@ -1,5 +1,6 @@
-import secrets #for the random id
+import secrets  # for the random id
 from django import forms
+from django.db import transaction
 from django.utils import timezone
 from .models import Checkout, Student, Book
 
@@ -24,7 +25,7 @@ class CheckoutForm(forms.ModelForm):
 
     class Meta:
         model = Checkout
-        fields = [] 
+        fields = []
 
     def clean_student_id(self):
         student_id = self.cleaned_data['student_id']
@@ -40,6 +41,9 @@ class CheckoutForm(forms.ModelForm):
             self.book = Book.objects.get(pk=isbn)
         except Book.DoesNotExist:
             raise forms.ValidationError("No book found with this ISBN.")
+
+        if not self.book.isavailable:
+            raise forms.ValidationError("This book is already checked out.")
         return isbn
 
     def _generate_unique_id(self):
@@ -54,10 +58,20 @@ class CheckoutForm(forms.ModelForm):
         checkout.student = self.student
         checkout.book = self.book
         checkout.checkout_date = timezone.localdate()
-        
+
         if not checkout.id:  # Only generate an ID if creating a new record
             checkout.id = self._generate_unique_id()
 
         if commit:
-            checkout.save()
+            with transaction.atomic():
+                # Atomic "UPDATE ... WHERE isavailable = true" so two people
+                # can't check out the same book at the same time.
+                updated = Book.objects.filter(
+                    pk=self.book.pk, isavailable=True
+                ).update(isavailable=False)
+
+                if not updated:
+                    raise forms.ValidationError("This book is already checked out.")
+
+                checkout.save()
         return checkout

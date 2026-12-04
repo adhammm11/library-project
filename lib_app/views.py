@@ -3,13 +3,12 @@ from django.db.models import Q, Count
 from .models import Book, Author, Publisher, Student, Checkout
 from .forms import CheckoutForm
 from django.contrib import messages
+from django import forms
+
 
 
 def index(request):
     return render(request, 'index.html')
-
-def checkout(request):
-    return render(request, 'checkout.html')
 
 def book_detail(request, isbn):
     book = get_object_or_404(Book, pk=isbn)
@@ -39,15 +38,18 @@ def catalog(request):
     return render(request, 'catalog.html', context={'books': books})
 
 
-
 def checkout(request):
     if request.method == 'POST':
         form = CheckoutForm(request.POST)
 
         if form.is_valid():
-            form.save()
-            messages.success(request, "Book checked out successfully!")
-            return redirect('checkout')
+            try:
+                form.save()
+            except forms.ValidationError as e:
+                form.add_error('book_isbn', e)
+            else:
+                messages.success(request, "Book checked out successfully!")
+                return redirect('checkout')
     else:
         form = CheckoutForm()
 
