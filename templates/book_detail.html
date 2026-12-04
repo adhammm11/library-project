@@ -26,7 +26,13 @@
 
         <p><strong>Publication Year:</strong> {{ book.publish_year }}</p>
 
+        {% if book.isavailable %}
+        <p class="text-success">This book is Available for checkout</p>
         <a href="{% url 'checkout' %}" class="btn btn-primary">Checkout</a>
+
+        {% else %}<p class="text-secondary">This book is already checked out!</p>
+        {% endif %}
+
       </div>
     </div>
   </div>
