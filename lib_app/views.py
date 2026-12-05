@@ -37,7 +37,6 @@ def catalog(request):
     return render(request, 'catalog.html', context={'books': books})
 
 
-#Checkout form + return form (adham's custom feature)
 def checkout(request):
     checkout_form = CheckoutForm(prefix='checkout')
     return_form = ReturnForm(prefix='return')
@@ -56,6 +55,7 @@ def checkout(request):
                     messages.success(request, "Book checked out successfully!")
                     return redirect('checkout')
 
+        #=========Adham's custom feature============
         elif action == 'return':
             return_form = ReturnForm(request.POST, prefix='return')
             if return_form.is_valid():
@@ -66,6 +66,7 @@ def checkout(request):
                 else:
                     messages.success(request, "Book returned successfully!")
                     return redirect('checkout')
+        #===============================================
 
     return render(request, 'checkout.html', {
         'form': checkout_form,

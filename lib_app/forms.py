@@ -25,15 +25,15 @@ class CheckoutForm(forms.ModelForm):
 
     class Meta:
         model = Checkout
-        fields = []
+        fields = [] #"don't auto-generate any inputs from the model, eveyrthing is manual"
 
-    def clean_student_id(self):
+    def clean_student_id(self): #passed the basic validation so it's called "clean"
         student_id = self.cleaned_data['student_id']
         try:
-            self.student = Student.objects.get(pk=student_id)
+            self.student = Student.objects.get(pk=student_id) #looks up the student in the database
         except Student.DoesNotExist:
-            raise forms.ValidationError("No student found with this ID.")
-        return student_id
+            raise forms.ValidationError("No student found with this ID.") #Django shows it as an error under the field
+        return student_id #django requires it to return the value
 
     def clean_book_isbn(self):
         isbn = self.cleaned_data['book_isbn'].strip()
@@ -47,10 +47,10 @@ class CheckoutForm(forms.ModelForm):
         return isbn
 
     def _generate_unique_id(self):
-        # Generates a random 9-digit integer (between 100,000,000 and 999,999,999)
+        # Generates a random 9-digit integer
         while True:
-            new_id = secrets.randbelow(900_000_000) + 100_000_000
-            if not Checkout.objects.filter(pk=new_id).exists():
+            new_id = secrets.randbelow(900_000_000) + 100_000_000 #generates unique random 9-digit number
+            if not Checkout.objects.filter(pk=new_id).exists(): #if no other checkoout uses it
                 return new_id
 
     def save(self, commit=True):
@@ -59,16 +59,16 @@ class CheckoutForm(forms.ModelForm):
         checkout.book = self.book
         checkout.checkout_date = timezone.localdate()
 
-        if not checkout.id:  # Only generate an ID if creating a new record
+        if not checkout.id:  # if object doesn't have an ID (it's a new checkout), make a random one
             checkout.id = self._generate_unique_id()
 
         if commit:
-            with transaction.atomic():
-                # Atomic "UPDATE ... WHERE isavailable = true" so two people
-                # can't check out the same book at the same time.
+            with transaction.atomic(): #all happens in one part (all fails or all passes)
+
                 updated = Book.objects.filter(
                     pk=self.book.pk, isavailable=True
                 ).update(isavailable=False)
+                #SQL command: UPDATE book SET isavailable = false WHERE isbn = ... AND isavailable = TRUE
 
                 if not updated:
                     raise forms.ValidationError("This book is already checked out.")
@@ -78,7 +78,7 @@ class CheckoutForm(forms.ModelForm):
 
 
 #============= Adham's custom feature ==================#
-class ReturnForm(forms.Form):
+class ReturnForm(forms.Form): #doesn't create new record, so not .ModelForm
     student_id = forms.IntegerField(
         label="Student ID",
         min_value=1,
@@ -115,7 +115,7 @@ class ReturnForm(forms.Form):
     def clean(self):
         cleaned_data = super().clean()
 
-        # Only check once both fields individually passed validation
+        # checks both fields passed validation
         if cleaned_data.get('student_id') and cleaned_data.get('book_isbn'):
             # The book must currently be checked out...
             if self.book.isavailable:
@@ -124,7 +124,7 @@ class ReturnForm(forms.Form):
             # ...and by this student
             self.checkout = Checkout.objects.filter(
                 student=self.student, book=self.book
-            ).first()  # newest first (Meta ordering)
+            ).first()  # first is the newest because it is ordered by checkout_date in models
 
             if self.checkout is None:
                 raise forms.ValidationError(
@@ -142,3 +142,5 @@ class ReturnForm(forms.Form):
 
             Book.objects.filter(pk=self.book.pk).update(isavailable=True)
         return self.checkout
+
+    
