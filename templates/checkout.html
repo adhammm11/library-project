@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -10,18 +11,31 @@
 
     <p>Please use this form to check out a book from the library.</p>
 
-    <form method="POST">
+    <!-- Success and error messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" id="checkoutForm">
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit" name="action" value="checkout" class="btn btn-primary mb-5">
+        <button type="submit" name="action" value="checkout"
+                class="btn btn-primary mb-5" id="CheckoutButton">
             Checkout
         </button>
     </form>
+
 </div>
 
 
 <!-- ============= Adham's custom feature ================== -->
+
 <div class="container custom-container mt-5">
     <h2 class="mb-4">Return Form</h2>
 
@@ -31,7 +45,8 @@
         {% csrf_token %}
         {{ return_form.as_p }}
 
-        <button type="submit" name="action" value="return" class="btn btn-success mb-5">
+        <button type="submit" name="action" value="return"
+                class="btn btn-success mb-5">
             Return book
         </button>
     </form>
