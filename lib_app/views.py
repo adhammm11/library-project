@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q, Count
-from .models import Book, Author, Publisher, Student, Checkout
+from .models import Book, Author, Publisher, Student, Checkout, Waitlist
 from .forms import CheckoutForm, ReturnForm
 from django.contrib import messages
 from django import forms
