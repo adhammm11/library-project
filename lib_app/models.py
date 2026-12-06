@@ -98,3 +98,24 @@ class Checkout(models.Model):
 
     def __str__(self):
         return f"{self.student} - {self.book.title} ({self.checkout_date})"
+
+       #    Marawan Feature C: Digital Waitlist model
+
+
+class Waitlist(models.Model):
+    book = models.ForeignKey(
+        Book,
+        on_delete=models.CASCADE,
+        related_name='waitlist'
+    )
+
+    student_id = models.CharField(max_length=20)
+
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'waitlist'
+        ordering = ['joined_at']
+
+    def __str__(self):
+        return f"{self.student_id} - {self.book.title}"
