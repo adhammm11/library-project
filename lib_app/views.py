@@ -13,6 +13,48 @@ def index(request):
 def book_detail(request, isbn):
     book = get_object_or_404(Book, pk=isbn)
 
+    # ============= Marawan Feature C ==================
+    if request.method == "POST":
+        student_id = request.POST.get("student_id")
+
+        if student_id:
+
+            # Check if student is already on waitlist
+            exists = Waitlist.objects.filter(
+                book=book,
+                student_id=student_id
+            ).exists()
+
+            if not exists:
+
+                # Add student to waitlist queue
+                Waitlist.objects.create(
+                    book=book,
+                    student_id=student_id
+                )
+
+                # Success message
+                messages.success(
+                    request,
+                    "You have been added to the waitlist!"
+                )
+
+            else:
+
+                # Duplicate warning
+                messages.warning(
+                    request,
+                    "You are already on the waitlist."
+                )
+
+            return redirect('book_detail', isbn=isbn)
+
+    return render(
+        request,
+        'book_detail.html',
+        context={'book': book}
+    )
+    
     return render(request, 'book_detail.html', context={'book': book})
 
 
