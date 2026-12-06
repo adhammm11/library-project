@@ -9,19 +9,45 @@ from django import forms
 def index(request):
     return render(request, 'index.html')
 
+
 def book_detail(request, isbn):
     book = get_object_or_404(Book, pk=isbn)
 
     return render(request, 'book_detail.html', context={'book': book})
 
+
 def catalog(request):
     books = Book.objects.all()
 
+    # Existing Search Feature
     query = request.GET.get('q', '').strip()
     if query:
         books = books.filter(
             Q(title__icontains=query)
         )
+
+    # ========== Abdullah's Custom Feature A ==========
+
+    # Filter books by Category
+    category = request.GET.get('category', '').strip()
+    if category:
+        books = books.filter(category=category)
+
+    # Filter books by Maximum Publication Year
+    max_year = request.GET.get('max_year', '').strip()
+    if max_year:
+        try:
+            max_year = int(max_year)
+            books = books.filter(publish_year__lte=max_year)
+        except ValueError:
+            max_year = ''
+
+    # Get all available book categories
+    categories = Book.objects.values_list(
+        'category', flat=True
+    ).distinct().order_by('category')
+
+    # =================================================
 
     covers = [
         'images/covers/cover1.jpg',
@@ -34,7 +60,13 @@ def catalog(request):
     for index, book in enumerate(books):
         book.cover = covers[index % 5]
 
-    return render(request, 'catalog.html', context={'books': books})
+    return render(request, 'catalog.html', context={
+        'books': books,
+        'query': query,
+        'categories': categories,
+        'selected_category': category,
+        'max_year': max_year,
+    })
 
 
 def checkout(request):
@@ -55,7 +87,7 @@ def checkout(request):
                     messages.success(request, "Book checked out successfully!")
                     return redirect('checkout')
 
-        #=========Adham's custom feature============
+        #=========Adham's custom feature D============
         elif action == 'return':
             return_form = ReturnForm(request.POST, prefix='return')
             if return_form.is_valid():

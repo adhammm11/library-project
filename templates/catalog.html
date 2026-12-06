@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -17,35 +18,134 @@
 </div>
 
 
-    <!--Search Bar--> 
-    <form method="GET" action="{% url 'catalog' %}"
-      class="mx-4 row g-2 align-items-center justify-content-center mb-5 text-center"
-      role="search" aria-label="Search books">    <div class="col-sm-8 col-md-6">
-      <label for="produce-search-input" class="visually-hidden">Search produce or farm name</label>
-      <input
-        type="search"
-        id="produce-search-input"
-        name="q"
-        value="{{ query|default:'' }}"
-        class="form-control"
-        placeholder="Search for books..."
-      >
-    </div>
-    <div class="col-auto">
-      <button type="submit" class="btn btn-primary px-4"><i class="bi bi-search"></i> Search</button>
-    </div>
-    {% if query %}
-      <div class="col-auto">
-        <a href="{% url 'catalog' %}" class="btn btn-outline-secondary">Clear</a>
-      </div>
-    {% endif %}
-  </form>
+<!-- Search Bar -->
+<form method="GET" action="{% url 'catalog' %}"
+      class="mx-4 row g-2 align-items-center justify-content-center mb-4 text-center"
+      role="search" aria-label="Search books">
 
+    <div class="col-sm-8 col-md-6">
+        <label for="produce-search-input" class="visually-hidden">Search books</label>
+        <input
+            type="search"
+            id="produce-search-input"
+            name="q"
+            value="{{ query|default:'' }}"
+            class="form-control"
+            placeholder="Search for books..."
+        >
+    </div>
+
+    <!-- Preserve selected filters when searching -->
+    <input type="hidden" name="category" value="{{ selected_category }}">
+    <input type="hidden" name="max_year" value="{{ max_year|default:'' }}">
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary px-4">
+            <i class="bi bi-search"></i> Search
+        </button>
+    </div>
+
+    {% if query %}
+    <div class="col-auto">
+        <a href="{% url 'catalog' %}" class="btn btn-outline-secondary">Clear</a>
+    </div>
+    {% endif %}
+
+</form>
+
+
+<!-- ========== Abdullah's Custom Feature A: Book Filters ========== -->
+
+<div class="container mb-5">
+
+    <div class="card p-4 shadow-sm">
+
+        <h4 class="mb-3">
+            <i class="bi bi-funnel"></i> Filter Books
+        </h4>
+
+        <form method="GET" action="{% url 'catalog' %}" class="row g-3">
+
+            <!-- Preserve existing search -->
+            <input type="hidden" name="q" value="{{ query }}">
+
+            <!-- Category Filter -->
+            <div class="col-md-5">
+
+                <label for="category" class="form-label">
+                    Filter by Category
+                </label>
+
+                <select name="category" id="category" class="form-select">
+
+                    <option value="">All Categories</option>
+
+                    {% for cat in categories %}
+                        <option value="{{ cat }}"
+                            {% if selected_category == cat %}selected{% endif %}>
+                            {{ cat }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Maximum Publication Year Filter -->
+            <div class="col-md-5">
+
+                <label for="max_year" class="form-label">
+                    Maximum Publication Year
+                </label>
+
+                <input
+                    type="number"
+                    name="max_year"
+                    id="max_year"
+                    class="form-control"
+                    placeholder="Example: 2020"
+                    value="{{ max_year|default:'' }}"
+                    min="0"
+                >
+
+            </div>
+
+
+            <!-- Apply Filters Button -->
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-funnel"></i> Apply
+                </button>
+
+            </div>
+
+            <!-- Clear Filters -->
+            <div class="col-12">
+
+                <a href="{% url 'catalog' %}"
+                   class="btn btn-outline-secondary btn-sm">
+                    Clear All Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ================================================================ -->
 
 
 <section class="row mb-5 mx-3">
+
 {% for book in books %}
+
     <div class="col-6 col-md-3 col-lg-2">
+
         <div class="card p-3 mb-2">
 
             <img src="{% static book.cover %}"
@@ -53,21 +153,25 @@
                  class="mx-auto" alt="book cover">
 
             <p><a href="books/{{ book.isbn }}">{{ book.title }}</a></p>
-            {% if book.isavailable %}<p class="text-success">Available</p>
-            {% else %}<p class="text-secondary">Not Available</p>
+
+            {% if book.isavailable %}
+                <p class="text-success">Available</p>
+            {% else %}
+                <p class="text-secondary">Not Available</p>
             {% endif %}
 
         </div>
+
     </div>
 
 {% empty %}
+
     <div class="col-12">
         <p>No books are currently available, please check back later.</p>
     </div>
+
 {% endfor %}
+
 </section>
-
-</div> <!--container div closing tag-->
-
 
 {% endblock %}
