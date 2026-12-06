@@ -38,6 +38,19 @@
   </nav>
 
 
+  <!-- Display Django success and warning messages -->
+
+<div class="container mt-3">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
       {% block content %}
     <!-- Child template content here -->
     {% endblock %}
