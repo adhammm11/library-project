@@ -55,7 +55,8 @@ def book_detail(request, isbn):
         context={'book': book}
     )
     
-    return render(request, 'book_detail.html', context={'book': book})
+#===========================================================
+
 
 
 def catalog(request):

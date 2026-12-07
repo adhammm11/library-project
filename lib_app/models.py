@@ -99,9 +99,7 @@ class Checkout(models.Model):
     def __str__(self):
         return f"{self.student} - {self.book.title} ({self.checkout_date})"
 
-       #    Marawan Feature C: Digital Waitlist model
-
-
+# =================== Marawan Feature C: Digital Waitlist model===============
 class Waitlist(models.Model):
     book = models.ForeignKey(
         Book,
@@ -119,3 +117,4 @@ class Waitlist(models.Model):
 
     def __str__(self):
         return f"{self.student_id} - {self.book.title}"
+#===================================================================
