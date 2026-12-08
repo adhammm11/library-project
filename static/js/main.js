@@ -1,9 +1,8 @@
+const phoneBtn = document.getElementById("showPhoneBtn");
+const phoneText = document.getElementById("phoneText");
 
-
-const sendBtn = document.getElementById("CheckoutButton");
-const statusText = document.getElementById("modalStatus");
-if (CheckoutButton) {
-  sendBtn.addEventListener("click", () => {
-    statusText.textContent = "form submitted";
+if (phoneBtn) {
+  phoneBtn.addEventListener("click", () => {
+    phoneText.textContent = "Phone: +20 100 555 1234";
   });
 }
