@@ -119,12 +119,12 @@ def checkout(request):
     if request.method == 'POST':
         action = request.POST.get('action')
 
-        if action == 'checkout':
-            checkout_form = CheckoutForm(request.POST, prefix='checkout')
+        if action == 'checkout': 
+            checkout_form = CheckoutForm(request.POST, prefix='checkout') 
             if checkout_form.is_valid():
-                try:
+                try: 
                     checkout_form.save()
-                except forms.ValidationError as e:
+                except forms.ValidationError as e: # like "catch" 
                     checkout_form.add_error('book_isbn', e)
                 else:
                     messages.success(request, "Book checked out successfully!")
